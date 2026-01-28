@@ -8,24 +8,25 @@ This project is a LLM-powered Chat with PDF application built as part of the AI 
 
 The project follows a Retrieval-Augmented Generation (RAG) pipeline:
 
-### Document Ingestion
+### 1. Document Ingestion
 - **User uploads a PDF file via a Streamlit UI.**
 - **The PDF is loaded and parsed into text using PyPDFLoader.**
 
-### Chunking Strategy
+### 2. Chunking Strategy
 - **The document text is split into smaller overlapping chunks using RecursiveCharacterTextSplitter.**
 - **This improves semantic search accuracy and ensures relevant context retrieval.**
 
-### Embedding Generation
+### 3. Embedding Generation
 - **Each chunk is converted into vector embeddings using a local sentence-transformer model (all-MiniLM-L6-v2).**
 - **This avoids API costs and improves reproducibility.**
 
-### Vector Storage
+### 4. Vector Storage
 - **Embeddings are stored in a FAISS vector database for fast similarity search.**
-### Retrieval
+  
+### 5. Retrieval
 - **When a user asks a question, the system retrieves the most relevant chunks from FAISS using similarity search.**
 
-### LLM Response Generation
+### 6. LLM Response Generation
 - **Retrieved context is passed to a local LLaMA-3 model via Ollama.**
 - **The model is prompt-constrained to answer only from the provided context.**
 - **If the answer is not present, the system explicitly responds with:**
@@ -61,30 +62,31 @@ The project follows a Retrieval-Augmented Generation (RAG) pipeline:
 
 ## Setup & Installation
 
-### Clone the Repository : 
+### 1. Clone the Repository : 
 - **`git clone https://github.com/<your-username>/chat-with-pdf-ai.git`**
 - **cd chat-with-pdf-ai**
 
-### Create & Activate Virtual Environment
+### 2. Create & Activate Virtual Environment
 - **`python3 -m venv venv`**
 - **`source venv/bin/activate`**
 
-### Install Dependencies
+### 3. Install Dependencies
 
 - **`pip install -r requirements.txt `**
 
-### Install Ollama
+### 4. Install Ollama
 - **Download and install Ollama from:**
 - **`ollama --version `**
 
-### Download LLaMA-3 Model
+### 5. Download LLaMA-3 Model
 -**`ollama run llama3`**
 
-### Run the Application
+### 6. Run the Application
 - **`streamlit run app.py`**
 - **Open the provided **`localhost URL`** in your browser.**
 - **Upload a PDF.**
 - **Ask questions related to the document.**
+- 
 #### Example of questions :
 - What is the title of the document?
 - What is Task 1 about?
@@ -95,6 +97,7 @@ The system is explicitly designed to:
 - **Answer only from retrieved document context.**
 - **Return **`"Not found in the document"`** when information is missing.**
 #### This ensures trustworthy and explainable responses.
+
 
 
 
