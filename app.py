@@ -7,7 +7,7 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 import tempfile
 
 st.set_page_config(page_title="Chat with PDF using AI")
-st.title("📄 Chat with PDF using AI (Local LLaMA-3)")
+st.title(" Chat with PDF using AI (Local LLaMA-3)")
 
 uploaded_file = st.file_uploader("Upload a PDF", type="pdf")
 
@@ -16,24 +16,24 @@ if uploaded_file:
         tmp.write(uploaded_file.read())
         pdf_path = tmp.name
 
-    # 1️⃣ Load PDF
+    #  Load PDF
     loader = PyPDFLoader(pdf_path)
     documents = loader.load()
 
-    # 2️⃣ Chunking
+    # Chunking
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=500,
         chunk_overlap=50
     )
     chunks = splitter.split_documents(documents)
 
-    # 3️⃣ Local Embeddings (FREE & STABLE)
+    #  Local Embeddings (FREE & STABLE)
     embeddings = HuggingFaceEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L6-v2"
     )
     vectorstore = FAISS.from_documents(chunks, embeddings)
 
-    # 4️⃣ Local LLM (Ollama – LLaMA-3)
+    # Local LLM (Ollama – LLaMA-3)
     llm = ChatOllama(
         model="llama3",
         temperature=0
@@ -62,5 +62,5 @@ Question:
 
         response = llm.invoke(prompt)
 
-        st.write("### 🤖 Answer:")
+        st.write("### Answer:")
         st.write(response.content)
